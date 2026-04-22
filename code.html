@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Infrastructure Transformation & Security Enhancement (2023–2026)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        geist: ['Geist', 'sans-serif'],
+        space: ['Space Grotesk', 'sans-serif'],
+      },
+      colors: {
+        trust: {
+          400: '#22d3ee',
+          500: '#06b6d4',
+        }
+      }
+    }
+  }
+}
+</script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Geist', sans-serif; background: #050505; color: #fff; overflow: hidden; height: 100vh; }
+  
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #050505; }
+  ::-webkit-scrollbar-thumb { background: #262626; border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: #404040; }
+
+  .slide-container { position: relative; width: 100%; height: 100vh; overflow: hidden; }
+  .slide {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transform: scale(0.97);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none; padding: 60px 80px;
+  }
+  .slide.active { opacity: 1; transform: scale(1); pointer-events: auto; }
+
+  .slide-inner { width: 100%; max-width: 1200px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); filter: blur(4px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0px); }
+  }
+  .slide.active .anim-1 { animation: fadeUp 0.6s 0.1s cubic-bezier(0.16,1,0.3,1) both; }
+  .slide.active .anim-2 { animation: fadeUp 0.6s 0.2s cubic-bezier(0.16,1,0.3,1) both; }
+  .slide.active .anim-3 { animation: fadeUp 0.6s 0.3s cubic-bezier(0.16,1,0.3,1) both; }
+  .slide.active .anim-4 { animation: fadeUp 0.6s 0.4s cubic-bezier(0.16,1,0.3,1) both; }
+  .slide.active .anim-5 { animation: fadeUp 0.6s 0.5s cubic-bezier(0.16,1,0.3,1) both; }
+  .slide.active .anim-6 { animation: fadeUp 0.6s 0.6s cubic-bezier(0.16,1,0.3,1) both; }
+  .slide.active .anim-7 { animation: fadeUp 0.6s 0.7s cubic-bezier(0.16,1,0.3,1) both; }
+  .slide.active .anim-8 { animation: fadeUp 0.6s 0.8s cubic-bezier(0.16,1,0.3,1) both; }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 18px rgba(6,182,212,0.25); }
+    50% { box-shadow: 0 0 34px rgba(6,182,212,0.55); }
+  }
+  .glow-pulse { animation: pulse-glow 2s ease-in-out infinite; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .grid-bg {
+    background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 4rem 4rem;
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+  }
+
+  .card-highlight {
+    background: linear-gradient(to bottom right, rgba(6,182,212,0.08), transparent);
+    border: 1px solid rgba(6,182,212,0.25);
+  }
+
+  .stat-number {
+    background: linear-gradient(to bottom, #ffffff, rgba(255,255,255,0.6));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .brand-gradient {
+    background: linear-gradient(to top right, #06b6d4, #67e8f9);
+  }
+
+  .text-gradient {
+    background: linear-gradient(to right, #94a3b8, #475569);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .timeline-line {
+    background: linear-gradient(to right, #06b6d4, rgba(6,182,212,0.1));
+  }
+
+  .nav-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .nav-dot.active {
+    background: #06b6d4;
+    box-shadow: 0 0 12px rgba(6,182,212,0.55);
+    width: 24px; border-radius: 4px;
+  }
+  .nav-dot:hover { background: rgba(6,182,212,0.4); }
+
+  .icon-box {
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 10px;
+    background: rgba(6,182,212,0.08);
+    border: 1px solid rgba(6,182,212,0.15);
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+  }
+  .icon-box:hover {
+    background: rgba(6,182,212,0.15);
+    border-color: rgba(6,182,212,0.3);
+  }
+
+  .big-highlight-box {
+    background: linear-gradient(135deg, rgba(6,182,212,0.12), rgba(239,68,68,0.06));
+    border: 1px solid rgba(6,182,212,0.3);
+    border-radius: 20px;
+    padding: 28px 32px;
+  }
+
+  .progress-bar {
+    height: 4px; border-radius: 2px; background: #161616; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%; border-radius: 2px;
+    background: linear-gradient(to right, #06b6d4, #22d3ee);
+    transition: width 0.8s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  @media (max-width: 768px) {
+    .slide { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background Grid -->
+<div class="fixed inset-0 grid-bg pointer-events-none z-0"></div>
+
+<!-- Decorative Glows -->
+<div class="fixed top-[-200px] right-[-200px] w-[1000px] h-[600px] rounded-full pointer-events-none z-0" style="background: radial-gradient(circle, rgba(6,182,212,0.04), transparent 70%);"></div>
+<div class="fixed bottom-[-200px] left-[-200px] w-[800px] h-[600px] rounded-full pointer-events-none z-0" style="background: radial-gradient(circle, rgba(6,182,212,0.03), transparent 70%);"></div>
+
+<!-- Slide Counter -->
+<div class="fixed top-6 right-8 z-50 flex items-center gap-3">
+  <span id="slideCounter" class="text-xs font-semibold tracking-wider text-neutral-500 font-geist">01 / 16</span>
+</div>
+
+<!-- Progress Bar -->
+<div class="fixed top-0 left-0 right-0 z-50 h-[2px] bg-transparent">
+  <div id="progressBar" class="h-full bg-trust-500 transition-all duration-500 ease-out" style="width: 6.25%"></div>
+</div>
+
+<!-- Navigation Arrows -->
+<button onclick="prevSlide()" class="fixed left-6 top-1/2 -translate-y-1/2 z-50 w-10 h-10 rounded-full border border-white/10 bg-black/40 backdrop-blur-sm flex items-center justify-center hover:border-trust-500/40 hover:bg-trust-500/10 transition-all duration-300 group">
+  <iconify-icon icon="lucide:chevron-left" class="text-neutral-400 group-hover:text-trust-400 transition-colors" width="18"></iconify-icon>
+</button>
+<button onclick="nextSlide()" class="fixed right-6 top-1/2 -translate-y-1/2 z-50 w-10 h-10 rounded-full border border-white/10 bg-black/40 backdrop-blur-sm flex items-center justify-center hover:border-trust-500/40 hover:bg-trust-500/10 transition-all duration-300 group">
+  <iconify-icon icon="lucide:chevron-right" class="text-neutral-400 group-hover:text-trust-400 transition-colors" width="18"></iconify-icon>
+</button>
+
+<!-- Bottom Dots -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2" id="dotsContainer"></div>
+
+<!-- ======================== SLIDES ======================== -->
+<div class="slide-container z-10">
+
+  <!-- SLIDE 1: Title -->
+  <div class="slide active" data-slide="0">
+    <div class="slide-inner text-center">
+      <div class="anim-1 mb-6">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-trust-500/20 bg-trust-500/5 text-[11px] font-medium tracking-wider uppercase text-trust-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-trust-500 glow-pulse"></span>
+          Portfolio Presentation
+        </span>
+      </div>
+      <h1 class="anim-2 font-space text-4xl md:text-5xl lg:text-6xl font-bold leading-[0.95] tracking-tight mb-6">
+        IT Infrastructure<br>
+        <span class="stat-number">Transformation</span> &<br>
+        <span class="text-trust-400">Security Enhancement</span>
+      </h1>
+      <p class="anim-3 text-sm font-medium text-trust-400 tracking-wide mb-2">2023 – 2026</p>
+      <p class="anim-4 text-lg text-neutral-400 font-light mb-10">Logeshvaran – <span class="text-white font-medium">Senior System Engineer</span></p>
+      <div class="anim-5 flex flex-wrap justify-center gap-3">
+        <span class="px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.06] text-xs text-neutral-400 font-medium flex items-center gap-1.5">
+          <iconify-icon icon="lucide:server" width="13" class="text-trust-500"></iconify-icon> Server
+        </span>
+        <span class="px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.06] text-xs text-neutral-400 font-medium flex items-center gap-1.5">
+          <iconify-icon icon="lucide:shield" width="13" class="text-trust-500"></iconify-icon> Firewall
+        </span>
+        <span class="px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.06] text-xs text-neutral-400 font-medium flex items-center gap-1.5">
+          <iconify-icon icon="lucide:git-branch" width="13" class="text-trust-500"></iconify-icon> DevOps
+        </span>
+        <span class="px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.06] text-xs text-neutral-400 font-medium flex items-center gap-1.5">
+          <iconify-icon icon="lucide:cloud" width="13" class="text-trust-500"></iconify-icon> Cloud
+        </span>
+        <span class="px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.06] text-xs text-neutral-400 font-medium flex items-center gap-1.5">
+          <iconify-icon icon="lucide:lock" width="13" class="text-trust-500"></iconify-icon> Security
+        </span>
+        <span class="px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.06] text-xs text-neutral-400 font-medium flex items-center gap-1.5">
+          <iconify-icon icon="lucide:bot" width="13" class="text-trust-500"></iconify-icon> Automation
+        </span>
+      </div>
+      <div class="anim-6 mt-12 flex items-center justify-center gap-2 text-neutral-500 text-xs">
+        <iconify-icon icon="lucide:arrow-right" width="14" class="animate-pulse"></iconify-icon>
+        Press arrow keys or click to navigate
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: About Me -->
+  <div class="slide" data-slide="1">
+    <div class="slide-inner">
+      <div class="flex flex-col lg:flex-row gap-12 items-center">
+        <div class="flex-1">
+          <p class="anim-1 text-[11px] font-semibold tracking-wider uppercase text-trust-400 mb-4">About Me</p>
+          <h2 class="anim-2 font-space text-3xl md:text-4xl font-bold tracking-tight mb-2">Senior System Engineer</h2>
+          <p class="anim-3 text-5xl font-space font-bold text-trust-400 mb-6">7+ Years</p>
+          <p class="anim-3 text-sm text-neutral-400 leading-relaxed mb-8">Expertise in <span class="text-white font-medium">On-Premises + Cloud + Security</span> environments with hands-on experience across infrastructure management, network security, and automation.</p>
+          <div class="anim-4 space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="icon-box"><iconify-icon icon="lucide:shield-check" width="20" class="text-trust-400"></iconify-icon></div>
+              <span class="text-sm text-neutral-300">Firewall & Network Security</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="icon-box"><iconify-icon icon="lucide:database-backup" width="20" class="text-trust-400"></iconify-icon></div>
+              <span class="text-sm text-neutral-300">Disaster Recovery & Backup</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="icon-box"><iconify-icon icon="lucide:git-merge" width="20" class="text-trust-400"></iconify-icon></div>
+              <span class="text-sm text-neutral-300">DevOps & CI/CD Pipelines</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="icon-box"><iconify-icon icon="lucide:settings-2" width="20" class="text-trust-400"></iconify-icon></div>
+              <span class="text-sm text-neutral-300">Infrastructure Automation</span>
+            </div>
+          </div>
+        </div>
+        <div class="anim-5 flex-shrink-0">
+          <div class="grid grid-cols-3 gap-3">
+            <div class="w-[72px] h-[72px] rounded-2xl bg-white/[0.03] border border-white/[0.08] flex flex-col items-center justify-center gap-1.5 hover:border-trust-500/30 hover:bg-trust-500/5 transition-all duration-300">
+              <iconify-icon icon="lucide:shield" width="22" class="text-trust-400"></iconify-icon>
+              <span class="text-[9px] text-neutral-500 font-medium">Firewall</span>
+            </div>
+            <div class="w-[72px] h-[72px] rounded-2xl bg-white/[0.03] border border-white/[0.08] flex flex-col items-center justify-center gap-1.5 hover:border-trust-500/30 hover:bg-trust-500/5 transition-all duration-300">
+              <iconify-icon icon="lucide:hard-drive" width="22" class="text-trust-400"></iconify-icon>
+              <span class="text-[9px] text-neutral-500 font-medium">DR</span>
+            </div>
+            <div class="w-[72px] h-[72px] rounded-2xl bg-white/[0.03] border border-white/[0.08] flex flex-col items-center justify-center gap-1.5 hover:border-trust-500/30 hover:bg-trust-500/5 transition-all duration-300">
+              <iconify-icon icon="lucide:radio-tower" width="22" class="text-trust-400"></iconify-icon>
+              <span class="text-[9px] text-neutral-500 font-medium">SOC</span>
+            </div>
+            <div class="w-[72px] h-[72px] rounded-2xl bg-white/[0.03] border border-white/[0.08] flex flex-col items-center justify-center gap-1.5 hover:border-trust-500/30 hover:bg-trust-500/5 transition-all duration-300">
+              <iconify-icon icon="lucide:cloud" width="22" class="text-trust-400"></iconify-icon>
+              <span class="text-[9px] text-neutral-500 font-medium">AWS</span>
+            </div>
+            <div class="w-[72px] h-[72px] rounded-2xl bg-white/[0.03] border border-white/[0.08] flex flex-col items-center justify-center gap-1.5 hover:border-trust-500/30 hover:bg-trust-500/5 transition-all duration-300">
+              <iconify-icon icon="lucide:terminal" width="22" class="text-trust-400"></iconify-icon>
+              <span class="text-[9px] text-neutral-500 font-medium">Linux</span>
+            </div>
+            <div class="w-[72px] h-[72px] rounded-2xl bg-white/[0.03] border border-white/[0.08] flex flex-col items-center justify-center gap-1.5 hover:border-trust-500/30 hover:bg-trust-500/5 transition-all duration-300">
+              <iconify-icon icon="lucide:workflow" width="22" class="text-trust-400"></iconify-icon>
+              <span class="text-[9px] text-neutral-500 font-medium">CI/CD</span>
+            </div>
+            <div class="w-[72px] h-[72px] rounded-2xl bg-white/[0.03] border border-white/[0.08] col-span-3 flex flex-col items-center justify-center gap-1.5 hover:border-trust-500/30 hover:bg-trust-500/5 transition-all duration-300">
+              <iconify-icon icon="lucide:bug" width="22" class="text-trust-400"></iconify-icon>
+              <span class="text-[9px] text-neutral-500 font-medium">Cybersecurity</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: Certifications -->
+  <div class="slide" data-slide="2">
+    <div class="slide-inner">
+      <p class="anim-1 text-[11px] font-semibold tracking-wider uppercase text-trust-400 mb-4">Credentials</p>
+      <h2 class="anim-2 font-space text-3xl md:text-4xl font-bold tracking-tight mb-10">Certifications & Learning</h2>
+      <div class="flex flex-col md:flex-row gap-8">
+        <div class="anim-3 flex-1">
+          <div class="flex items-center gap-2 mb-5">
+            <div class="w-8 h-8 rounded-lg bg-trust-500/10 flex items-center justify-center">
+              <iconify-icon icon="lucide:cloud" width="16" class="text-trust-400"></iconify-icon>
+            </div>
+            <h3 class="text-sm font-semibold text-white">Cloud & DevOps</h3>
+          </div>
+          <div class="space-y-3">
+            <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+              <div class="flex items-center gap-3">
+                <iconify-icon icon="lucide:award" width="18" class="text-trust-500"></iconify-icon>
+                <span class="text-sm text-neutral-300 font-medium">AWS Cloud Practitioner</span>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+              <div class="flex items-center gap-3">
+                <iconify-icon icon="lucide:award" width="18" class="text-trust-500"></iconify-icon>
+                <span class="text-sm text-neutral-300 font-medium">Kubernetes (CKA)</span>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+              <div class="flex items-center gap-3">
+                <iconify-icon icon="lucide:award" width="18" class="text-trust-500"></iconify-icon>
+                <span class="text-sm text-neutral-300 font-medium">GitHub Foundations</span>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+              <div class="flex items-center gap-3">
+                <iconify-icon icon="lucide:award" width="18" class="text-trust-500"></iconify-icon>
+                <span class="text-sm text-neutral-300 font-medium">OCI Architect Professional</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="anim-4 flex-1">
+          <div class="flex items-center gap-2 mb-5">
+            <div class="w-8 h-8 rounded-lg bg-trust-500/10 flex items-center justify-center">
+              <iconify-icon icon="lucide:shield" width="16" class="text-trust-400"></iconify-icon>
+            </div>
+            <h3 class="text-sm font-semibold text-white">Networking & Security</h3>
+          </div>
+          <div class="space-y-3">
+            <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+              <div class="flex items-center gap-3">
+                <iconify-icon icon="lucide:award" width="18" class="text-trust-500"></iconify-icon>
+                <span class="text-sm text-neutral-300 font-medium">CCNA</span>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+              <div class="flex items-center gap-3">
+                <iconify-icon icon="lucide:award" width="18" class="text-trust-500"></iconify-icon>
+                <span class="text-sm text-neutral-300 font-medium">FortiGate 7.4 Operator</span>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+              <div class="flex items-center gap-3">
+                <iconify-icon icon="lucide:award" width="18" class="text-trust-500"></iconify-icon>
+                <span class="text-sm text-neutral-300 font-medium">Network Security Fundamentals</span>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+              <div class="flex items-center gap-3">
+                <iconify-icon icon="lucide:award" width="18" class="text-trust-500"></iconify-icon>
+                <span class="text-sm text-neutral-300 font-medium">Threat Landscape</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: Key Responsibilities -->
+  <div class="slide" data-slide="3">
+    <div class="slide-inner">
+      <p class="anim-1 text-[11px] font-semibold tracking-wider uppercase text-trust-400 mb-4">Role Overview</p>
+      <h2 class="anim-2 font-space text-3xl md:text-4xl font-bold tracking-tight mb-10">Key Responsibilities</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="anim-3 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/25 hover:bg-trust-500/[0.03] transition-all duration-500 group">
+          <div class="icon-box mb-3"><iconify-icon icon="lucide:server" width="20" class="text-trust-400"></iconify-icon></div>
+          <h4 class="text-sm font-semibold text-white mb-1">Infrastructure Management</h4>
+          <p class="text-xs text-neutral-500">DC + DR site management</p>
+        </div>
+        <div class="anim-3 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/25 hover:bg-trust-500/[0.03] transition-all duration-500 group">
+          <div class="icon-box mb-3"><iconify-icon icon="lucide:shield" width="20" class="text-trust-400"></iconify-icon></div>
+          <h4 class="text-sm font-semibold text-white mb-1">Firewall & Security</h4>
+          <p class="text-xs text-neutral-500">Implementation & enforcement</p>
+        </div>
+        <div class="anim-4 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/25 hover:bg-trust-500/[0.03] transition-all duration-500 group">
+          <div class="icon-box mb-3"><iconify-icon icon="lucide:database-backup" width="20" class="text-trust-400"></iconify-icon></div>
+          <h4 class="text-sm font-semibold text-white mb-1">Backup & DR Planning</h4>
+          <p class="text-xs text-neutral-500">Strategy & execution</p>
+        </div>
+        <div class="anim-5 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/25 hover:bg-trust-500/[0.03] transition-all duration-500 group">
+          <div class="icon-box mb-3"><iconify-icon icon="lucide:monitor" width="20" class="text-trust-400"></iconify-icon></div>
+          <h4 class="text-sm font-semibold text-white mb-1">Server & App Support</h4>
+          <p class="text-xs text-neutral-500">Application delivery & uptime</p>
+        </div>
+        <div class="anim-6 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/25 hover:bg-trust-500/[0.03] transition-all duration-500 group">
+          <div class="icon-box mb-3"><iconify-icon icon="lucide:terminal" width="20" class="text-trust-400"></iconify-icon></div>
+          <h4 class="text-sm font-semibold text-white mb-1">PowerShell Automation</h4>
+          <p class="text-xs text-neutral-500">Script-based task automation</p>
+        </div>
+        <div class="anim-7 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/25 hover:bg-trust-500/[0.03] transition-all duration-500 group">
+          <div class="icon-box mb-3"><iconify-icon icon="lucide:workflow" width="20" class="text-trust-400"></iconify-icon></div>
+          <h4 class="text-sm font-semibold text-white mb-1">CI/CD Pipeline</h4>
+          <p class="text-xs text-neutral-500">Implementation & management</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: 2023-24 Achievements -->
+  <div class="slide" data-slide="4">
+    <div class="slide-inner">
+      <div class="flex items-center gap-4 mb-2 anim-1">
+        <span class="text-[11px] font-semibold tracking-wider uppercase text-trust-400">Phase 1</span>
+        <div class="flex-1 h-[1px] bg-white/[0.06]"></div>
+        <span class="text-xs font-mono text-neutral-500">2023 – 2024</span>
+      </div>
+      <h2 class="anim-2 font-space text-3xl md:text-4xl font-bold tracking-tight mb-10">Foundation & Stabilization</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="anim-3 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300 flex gap-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center">
+            <iconify-icon icon="lucide:alert-triangle" width="18" class="text-red-400"></iconify-icon>
+          </div>
+          <div>
+            <h4 class="text-sm font-semibold text-white mb-1">SonicWall Auto Shutdown Fix</h4>
+            <p class="text-xs text-neutral-500">Critical production issue resolved — preventing service outages</p>
+          </div>
+        </div>
+        <div class="anim-4 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300 flex gap-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-trust-500/10 border border-trust-500/20 flex items-center justify-center">
+            <iconify-icon icon="lucide:route" width="18" class="text-trust-400"></iconify-icon>
+          </div>
+          <div>
+            <h4 class="text-sm font-semibold text-white mb-1">Policy-Based Routing (PBR)</h4>
+            <p class="text-xs text-neutral-500">Implemented intelligent traffic routing policies</p>
+          </div>
+        </div>
+        <div class="anim-5 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300 flex gap-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-trust-500/10 border border-trust-500/20 flex items-center justify-center">
+            <iconify-icon icon="lucide:clipboard-list" width="18" class="text-trust-400"></iconify-icon>
+          </div>
+          <div>
+            <h4 class="text-sm font-semibold text-white mb-1">Asset Management System</h4>
+            <p class="text-xs text-neutral-500">Created centralized inventory tracking system</p>
+          </div>
+        </div>
+        <div class="anim-5 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300 flex gap-4">
+          <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-trust-500/10 border border-trust-500/20 flex items-center justify-center">
+            <iconify-icon icon="lucide:key-round" width="18" class="text-trust-400"></iconify-icon>
+          </div>
+          <div>
+            <h4 class="text-sm font-semibold text-white mb-1">Password & Email Security</h4>
+            <p class="text-xs text-neutral-500">Enforced password policies & email security standards</p>
+          </div>
+        </div>
+        <div class="anim-6 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300 flex gap-4 sm:col-span-2">
+          <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-trust-500/10 border border-trust-500/20 flex items-center justify-center">
+            <iconify-icon icon="lucide:pen-tool" width="18" class="text-trust-400"></iconify-icon>
+          </div>
+          <div>
+            <h4 class="text-sm font-semibold text-white mb-1">Architecture Diagrams</h4>
+            <p class="text-xs text-neutral-500">Designed comprehensive infrastructure & network architecture documentation</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: 2024-25 Transformation -->
+  <div class="slide" data-slide="5">
+    <div class="slide-inner">
+      <div class="flex items-center gap-4 mb-2 anim-1">
+        <span class="text-[11px] font-semibold tracking-wider uppercase text-trust-400">Phase 2</span>
+        <div class="flex-1 h-[1px] bg-white/[0.06]"></div>
+        <span class="text-xs font-mono text-neutral-500">2024 – 2025</span>
+      </div>
+      <h2 class="anim-2 font-space text-3xl md:text-4xl font-bold tracking-tight mb-8">Security & DR Transformation</h2>
+
+      <div class="anim-3 big-highlight-box mb-6">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="text-2xl">🔥</span>
+          <h3 class="font-space text-xl font-bold text-white">Ransomware Recovery</h3>
+        </div>
+        <div class="flex items-center gap-4 flex-wrap">
+          <span class="text-3xl font-space font-bold text-trust-400">100%</span>
+          <span class="text-sm text-neutral-300">Data Restored</span>
+          <span class="px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-xs font-semibold">Zero Data Loss</span>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div class="anim-4 p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+          <div class="flex items-center gap-2 mb-2">
+            <iconify-icon icon="lucide:timer" width="16" class="text-trust-400"></iconify-icon>
+            <span class="text-sm font-semibold text-white">DR Setup</span>
+          </div>
+          <p class="text-xs text-neutral-500">15 mins RTO achieved</p>
+        </div>
+        <div class="anim-4 p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+          <div class="flex items-center gap-2 mb-2">
+            <iconify-icon icon="lucide:building-2" width="16" class="text-trust-400"></iconify-icon>
+            <span class="text-sm font-semibold text-white">Colocation</span>
+          </div>
+          <p class="text-xs text-neutral-500">DC & DR — TATA & CTRLS</p>
+        </div>
+        <div class="anim-5 p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+          <div class="flex items-center gap-2 mb-2">
+            <iconify-icon icon="lucide:lock" width="16" class="text-trust-400"></iconify-icon>
+            <span class="text-sm font-semibold text-white">VPN SSL</span>
+          </div>
+          <p class="text-xs text-neutral-500">Fortinet deployment</p>
+        </div>
+        <div class="anim-5 p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+          <div class="flex items-center gap-2 mb-2">
+            <iconify-icon icon="lucide:hard-drive" width="16" class="text-trust-400"></iconify-icon>
+            <span class="text-sm font-semibold text-white">NAS & Backup</span>
+          </div>
+          <p class="text-xs text-neutral-500">Installation & configuration</p>
+        </div>
+        <div class="anim-6 p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+          <div class="flex items-center gap-2 mb-2">
+            <iconify-icon icon="lucide:scan-eye" width="16" class="text-trust-400"></iconify-icon>
+            <span class="text-sm font-semibold text-white">VAPT & Audit</span>
+          </div>
+          <p class="text-xs text-neutral-500">Security vulnerability assessment</p>
+        </div>
+        <div class="anim-6 p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+          <div class="flex items-center gap-2 mb-2">
+            <iconify-icon icon="lucide:test-tubes" width="16" class="text-trust-400"></iconify-icon>
+            <span class="text-sm font-semibold text-white">DR Drill</span>
+          </div>
+          <p class="text-xs text-neutral-500">10+ days rigorous testing</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: Infrastructure Modernization -->
+  <div class="slide" data-slide="6">
+    <div class="slide-inner">
+      <p class="anim-1 text-[11px] font-semibold tracking-wider uppercase text-trust-400 mb-4">Modernization</p>
+      <h2 class="anim-2 font-space text-3xl md:text-4xl font-bold tracking-tight mb-10">Infrastructure Modernization</h2>
+      <div class="space-y-4">
+        <div class="anim-3 flex items-start gap-5 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
+            <iconify-icon icon="lucide:monitor" width="22" class="text-blue-400"></iconify-icon>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-sm font-semibold text-white mb-1">OS Upgrade: Windows 7 → Windows 10 (64-bit)</h4>
+            <p class="text-xs text-neutral-500">Enterprise-wide migration across all endpoints</p>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs text-blue-400 font-medium">
+            <iconify-icon icon="lucide:arrow-up-right" width="14"></iconify-icon>
+          </div>
+        </div>
+        <div class="anim-4 flex items-start gap-5 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
+            <iconify-icon icon="lucide:file-spreadsheet" width="22" class="text-orange-400"></iconify-icon>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-sm font-semibold text-white mb-1">MS Office Upgrade: 2007 → 2013+</h4>
+            <p class="text-xs text-neutral-500">Standardized productivity suite across organization</p>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs text-orange-400 font-medium">
+            <iconify-icon icon="lucide:arrow-up-right" width="14"></iconify-icon>
+          </div>
+        </div>
+        <div class="anim-5 flex items-start gap-5 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center">
+            <iconify-icon icon="lucide:git-branch" width="22" class="text-purple-400"></iconify-icon>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-sm font-semibold text-white mb-1">SVN Version Control Implementation</h4>
+            <p class="text-xs text-neutral-500">Source code management for development teams</p>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs text-purple-400 font-medium">
+            <iconify-icon icon="lucide:arrow-up-right" width="14"></iconify-icon>
+          </div>
+        </div>
+        <div class="anim-6 flex items-start gap-5 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center justify-center">
+            <iconify-icon icon="lucide:shield-check" width="22" class="text-green-400"></iconify-icon>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-sm font-semibold text-white mb-1">SSL & DMARC Security Implementation</h4>
+            <p class="text-xs text-neutral-500">Email authentication & encryption protocols</p>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs text-green-400 font-medium">
+            <iconify-icon icon="lucide:arrow-up-right" width="14"></iconify-icon>
+          </div>
+        </div>
+        <div class="anim-7 flex items-start gap-5 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-trust-500/10 border border-trust-500/20 flex items-center justify-center">
+            <iconify-icon icon="lucide:map-pin" width="22" class="text-trust-400"></iconify-icon>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-sm font-semibold text-white mb-1">Office Setup — RA Puram</h4>
+            <p class="text-xs text-neutral-500">Complete infrastructure setup for new branch office</p>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs text-trust-400 font-medium">
+            <iconify-icon icon="lucide:arrow-up-right" width="14"></iconify-icon>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: 2025-26 Advanced -->
+  <div class="slide" data-slide="7">
+    <div class="slide-inner">
+      <div class="flex items-center gap-4 mb-2 anim-1">
+        <span class="text-[11px] font-semibold tracking-wider uppercase text-trust-400">Phase 3</span>
+        <div class="flex-1 h-[1px] bg-white/[0.06]"></div>
+        <span class="text-xs font-mono text-neutral-500">2025 – 2026</span>
+      </div>
+      <h2 class="anim-2 font-space text-3xl md:text-4xl font-bold tracking-tight mb-10">Automation & Security Excellence</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="anim-3 p-5 rounded-2xl card-highlight hover:border-trust-500/40 transition-all duration-300">
+          <div class="flex items-center gap-2 mb-2">
+            <iconify-icon icon="lucide:workflow" width="18" class="text-trust-400"></iconify-icon>
+            <h4 class="text-sm font-semibold text-white">CI/CD Pipeline</h4>
+          </div>
+          <p class="text-xs text-neutral-400 mb-3">Git + Jenkins + Docker</p>
+          <div class="flex gap-2">
+            <span class="px-2 py-0.5 rounded bg-white/[0.05] text-[10px] text-neutral-400">Git</span>
+            <span class="px-2 py-0.5 rounded bg-white/[0.05] text-[10px] text-neutral-400">Jenkins</span>
+            <span class="px-2 py-0.5 rounded bg-white/[0.05] text-[10px] text-neutral-400">Docker</span>
+          </div>
+        </div>
+        <div class="anim-3 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+          <div class="flex items-center gap-2 mb-2">
+            <iconify-icon icon="lucide:radio-tower" width="18" class="text-trust-400"></iconify-icon>
+            <h4 class="text-sm font-semibold text-white">SOC Monitoring Setup</h4>
+          </div>
+          <p class="text-xs text-neutral-500">24/7 security operations center monitoring</p>
+        </div>
+        <div class="anim-4 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+          <div class="flex items-center gap-2 mb-2">
+            <iconify-icon icon="lucide:shield-check" width="18" class="text-trust-400"></iconify-icon>
+            <h4 class="text-sm font-semibold text-white">Endpoint Protection</h4>
+          </div>
+          <p class="text-xs text-neutral-500">USB blocking & device control policies</p>
+        </div>
+        <div class="anim-4 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+          <div class="flex items-center gap-2 mb-2">
+            <iconify-icon icon="lucide:globe" width="18" class="text-trust-400"></iconify-icon>
+            <h4 class="text-sm font-semibold text-white">URL Whitelisting</h4>
+          </div>
+          <p class="text-xs text-neutral-500">Email security & web filtering enforcement</p>
+        </div>
+        <div class="anim-5 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+          <div class="flex items-center gap-2 mb-2">
+            <iconify-icon icon="lucide:server" width="18" class="text-trust-400"></iconify-icon>
+            <h4 class="text-sm font-semibold text-white">Nginx Server & SSL</h4>
+          </div>
+          <p class="text-xs text-neutral-500">Web server setup with SSL configuration</p>
+        </div>
+        <div class="anim-5 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+          <div class="flex items-center gap-2 mb-2">
+            <iconify-icon icon="lucide:upload" width="18" class="text-trust-400"></iconify-icon>
+            <h4 class="text-sm font-semibold text-white">FTP / SFTP Implementation</h4>
+          </div>
+          <p class="text-xs text-neutral-500">Secure file transfer protocol deployment</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: HA & DR -->
+  <div class="slide" data-slide="8">
+    <div class="slide-inner">
+      <p class="anim-1 text-[11px] font-semibold tracking-wider uppercase text-trust-400 mb-4">Resilience</p>
+      <h2 class="anim-2 font-space text-3xl md:text-4xl font-bold tracking-tight mb-10">High Availability & DR</h2>
+      <div class="flex flex-col lg:flex-row gap-8">
+        <div class="flex-1 anim-3">
+          <div class="p-6 rounded-2xl card-highlight mb-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-medium text-neutral-400 uppercase tracking-wider">DC ↔ DR Sync</span>
+              <span class="text-xs font-semibold text-trust-400">Near Real-Time</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="flex-1 text-center">
+                <div class="w-14 h-14 mx-auto rounded-xl bg-trust-500/10 border border-trust-500/20 flex items-center justify-center mb-2">
+                  <iconify-icon icon="lucide:building-2" width="24" class="text-trust-400"></iconify-icon>
+                </div>
+                <span class="text-xs text-neutral-400">Data Center</span>
+              </div>
+              <div class="flex-shrink-0 flex flex-col items-center gap-1">
+                <iconify-icon icon="lucide:arrow-left-right" width="24" class="text-trust-400 animate-pulse"></iconify-icon>
+                <span class="text-[9px] text-trust-400 font-mono">SYNC</span>
+              </div>
+              <div class="flex-1 text-center">
+                <div class="w-14 h-14 mx-auto rounded-xl bg-trust-500/10 border border-trust-500/20 flex items-center justify-center mb-2">
+                  <iconify-icon icon="lucide:database-backup" width="24" class="text-trust-400"></iconify-icon>
+                </div>
+                <span class="text-xs text-neutral-400">DR Site</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
+            <div class="flex items-center gap-3 mb-2">
+              <iconify-icon icon="lucide:hard-drive" width="18" class="text-trust-400"></iconify-icon>
+              <h4 class="text-sm font-semibold text-white">Backup Management</h4>
+            </div>
+            <p class="text-xs text-neutral-500">Optimized backup strategies with regular validation & integrity checks</p>
+          </div>
+        </div>
+        <div class="flex-1 anim-4 space-y-4">
+          <div class="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+            <div class="flex items-center gap-3 mb-2">
+              <iconify-icon icon="lucide:rotate-ccw" width="18" class="text-trust-400"></iconify-icon>
+              <h4 class="text-sm font-semibold text-white">ARC Data Recovery</h4>
+            </div>
+            <p class="text-xs text-neutral-500 mb-3">Controlled RTO with validated recovery procedures</p>
+            <div class="flex items-center gap-3">
+              <span class="text-2xl font-space font-bold text-trust-400">15 min</span>
+              <span class="text-xs text-neutral-500">Recovery Time Objective</span>
+            </div>
+          </div>
+          <div class="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+            <div class="flex items-center gap-3 mb-2">
+              <iconify-icon icon="lucide:trending-up" width="18" class="text-trust-400"></iconify-icon>
+              <h4 class="text-sm font-semibold text-white">Server Upgrades</h4>
+            </div>
+            <p class="text-xs text-neutral-500">Performance tuning & hardware upgrades for optimal throughput</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 10: Automation Impact -->
+  <div class="slide" data-slide="9">
+    <div class="slide-inner">
+      <p class="anim-1 text-[11px] font-semibold tracking-wider uppercase text-trust-400 mb-4">Efficiency</p>
+      <h2 class="anim-2 font-space text-3xl md:text-4xl font-bold tracking-tight mb-10">Automation Impact</h2>
+      <div class="flex flex-col lg:flex-row gap-8">
+        <div class="flex-1 anim-3 space-y-4">
+          <div class="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-trust-500/10 border border-trust-500/20 flex items-center justify-center">
+                <iconify-icon icon="lucide:terminal" width="20" class="text-trust-400"></iconify-icon>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold text-white">PowerShell Automation</h4>
+                <p class="text-xs text-neutral-500">Multiple tasks automated</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="px-2 py-0.5 rounded bg-white/[0.05] text-neutral-400">File Handling</span>
+              <span class="px-2 py-0.5 rounded bg-white/[0.05] text-neutral-400">Copy/Delete</span>
+              <span class="px-2 py-0.5 rounded bg-white/[0.05] text-neutral-400">Scheduling</span>
+            </div>
+          </div>
+          <div class="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center">
+                <iconify-icon icon="lucide:arrow-right-left" width="20" class="text-yellow-400"></iconify-icon>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold text-white">Manual → Automated</h4>
+                <p class="text-xs text-neutral-500">Process transformation</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center justify-center">
+                <iconify-icon icon="lucide:folder-sync" width="20" class="text-green-400"></iconify-icon>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold text-white">File Handling Automation</h4>
+                <p class="text-xs text-neutral-500">Automated copy, delete & organize</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex-1 anim-5">
+          <div class="p-6 rounded-2xl card-highlight h-full flex flex-col justify-center">
+            <p class="text-[11px] font-semibold tracking-wider uppercase text-trust-400 mb-6">📊 Impact</p>
+            <div class="space-y-6">
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="text-sm text-neutral-300">Reduced Manual Effort</span>
+                  <span class="text-sm font-semibold text-trust-400">High</span>
+                </div>
+                <div class="progress-bar"><div class="progress-bar-fill" style="width: 90%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="text-sm text-neutral-300">Faster Operations</span>
+                  <span class="text-sm font-semibold text-trust-400">High</span>
+                </div>
+                <div class="progress-bar"><div class="progress-bar-fill" style="width: 85%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="text-sm text-neutral-300">Improved Reliability</span>
+                  <span class="text-sm font-semibold text-trust-400">High</span>
+                </div>
+                <div class="progress-bar"><div class="progress-bar-fill" style="width: 88%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 11: Applications & Support -->
+  <div class="slide" data-slide="10">
+    <div class="slide-inner">
+      <p class="anim-1 text-[11px] font-semibold tracking-wider uppercase text-trust-400 mb-4">Operations</p>
+      <h2 class="anim-2 font-space text-3xl md:text-4xl font-bold tracking-tight mb-10">Applications & Support</h2>
+      <div class="flex flex-col lg:flex-row gap-10 items-center">
+        <div class="anim-3 flex-1">
+          <h3 class="text-sm font-semibold text-white mb-5 flex items-center gap-2">
+            <iconify-icon icon="lucide:app-window" width="16" class="text-trust-400"></iconify-icon>
+            Managed Applications
+          </h3>
+          <div class="space-y-3 mb-8">
+            <div class="flex items-center gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+              <div class="w-10 h-10 rounded-lg bg-blue-500/10 border border-blue-500/15 flex items-center justify-center">
+                <iconify-icon icon="lucide:flame" width="18" class="text-blue-400"></iconify-icon>
+              </div>
+              <div>
+                <span class="text-sm font-semibold text-white">Phoenix</span>
+                <p class="text-xs text-neutral-500">Core application management</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+              <div class="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/15 flex items-center justify-center">
+                <iconify-icon icon="lucide:bird" width="18" class="text-amber-400"></iconify-icon>
+              </div>
+              <div>
+                <span class="text-sm font-semibold text-white">Falcon</span>
+                <p class="text-xs text-neutral-500">Application support & maintenance</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+              <div class="w-10 h-10 rounded-lg bg-green-500/10 border border-green-500/15 flex items-center justify-center">
+                <iconify-icon icon="lucide:info" width="18" class="text-green-400"></iconify-icon>
+              </div>
+              <div>
+                <span class="text-sm font-semibold text-white">MyInfo</span>
+                <p class="text-xs text-neutral-500">Information system management</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="anim-5 flex-1">
+          <h3 class="text-sm font-semibold text-white mb-5 flex items-center gap-2">
+            <iconify-icon icon="lucide:check-circle-2" width="16" class="text-trust-400"></iconify-icon>
+            Delivered
+          </h3>
+          <div class="grid grid-cols-1 gap-3">
+            <div class="p-5 rounded-2xl card-highlight text-center">
+              <iconify-icon icon="lucide:zap" width="28" class="text-trust-400 mb-2"></iconify-icon>
+              <p class="text-sm font-semibold text-white">High Availability</p>
+              <p class="text-xs text-neutral-500 mt-1">Consistent uptime delivery</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] text-center">
+                <iconify-icon icon="lucide:wrench" width="22" class="text-trust-400 mb-2"></iconify-icon>
+                <p class="text-xs font-semibold text-white">Issue Resolution</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] text-center">
+                <iconify-icon icon="lucide:headphones" width="22" class="text-trust-400 mb-2"></iconify-icon>
+                <p class="text-xs font-semibold text-white">Continuous Support</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 12: Achievements Summary -->
+  <div class="slide" data-slide="11">
+    <div class="slide-inner text-center">
+      <p class="anim-1 text-[11px] font-semibold tracking-wider uppercase text-trust-400 mb-4">Summary</p>
+      <h2 class="anim-2 font-space text-3xl md:text-4xl font-bold tracking-tight mb-4">Achievements Summary</h2>
+      <div class="anim-3 my-10">
+        <div class="inline-flex items-center gap-2 mb-3">
+          <span class="text-4xl">🔥</span>
+        </div>
+        <p class="text-7xl md:text-8xl font-space font-bold stat-number leading-none">5,400+</p>
+        <p class="text-lg text-neutral-400 mt-3">Tickets Closed</p>
+        <p class="text-xs text-neutral-500 font-mono">Oct 2023 – Mar 2026</p>
+      </div>
+      <div class="anim-5 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8 max-w-3xl mx-auto">
+        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+          <iconify-icon icon="lucide:arrow-up" width="20" class="text-green-400 mb-2"></iconify-icon>
+          <p class="text-sm font-semibold text-white">Improved Uptime</p>
+        </div>
+        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+          <iconify-icon icon="lucide:shield-check" width="20" class="text-trust-400 mb-2"></iconify-icon>
+          <p class="text-sm font-semibold text-white">Strengthened Security</p>
+        </div>
+        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+          <iconify-icon icon="lucide:timer" width="20" class="text-amber-400 mb-2"></iconify-icon>
+          <p class="text-sm font-semibold text-white">RTO: 15 mins</p>
+        </div>
+        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+          <iconify-icon icon="lucide:bot" width="20" class="text-purple-400 mb-2"></iconify-icon>
+          <p class="text-sm font-semibold text-white">Automation Efficiency</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 13: Tools & Technologies -->
+  <div class="slide" data-slide="12">
+    <div class="slide-inner">
+      <p class="anim-1 text-[11px] font-semibold tracking-wider uppercase text-trust-400 mb-4">Tech Stack</p>
+      <h2 class="anim-2 font-space text-3xl md:text-4xl font-bold tracking-tight mb-10">Tools & Technologies</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="anim-3 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-500 group">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="icon-box"><iconify-icon icon="lucide:cloud" width="20" class="text-trust-400"></iconify-icon></div>
+            <h4 class="text-sm font-semibold text-white">Cloud</h4>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-lg bg-white/[0.04] text-xs text-neutral-300 border border-white/[0.06]">AWS</span>
+            <span class="px-3 py-1 rounded-lg bg-white/[0.04] text-xs text-neutral-300 border border-white/[0.06]">OCI</span>
+          </div>
+        </div>
+        <div class="anim-4 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-500 group">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="icon-box"><iconify-icon icon="lucide:workflow" width="20" class="text-trust-400"></iconify-icon></div>
+            <h4 class="text-sm font-semibold text-white">DevOps</h4>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-lg bg-white/[0.04] text-xs text-neutral-300 border border-white/[0.06]">Docker</span>
+            <span class="px-3 py-1 rounded-lg bg-white/[0.04] text-xs text-neutral-300 border border-white/[0.06]">Jenkins</span>
+            <span class="px-3 py-1 rounded-lg bg-white/[0.04] text-xs text-neutral-300 border border-white/[0.06]">Git</span>
+          </div>
+        </div>
+        <div class="anim-4 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-500 group">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="icon-box"><iconify-icon icon="lucide:shield" width="20" class="text-trust-400"></iconify-icon></div>
+            <h4 class="text-sm font-semibold text-white">Security</h4>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-lg bg-white/[0.04] text-xs text-neutral-300 border border-white/[0.06]">Fortinet</span>
+            <span class="px-3 py-1 rounded-lg bg-white/[0.04] text-xs text-neutral-300 border border-white/[0.06]">SonicWall</span>
+            <span class="px-3 py-1 rounded-lg bg-white/[0.04] text-xs text-neutral-300 border border-white/[0.06]">SOC</span>
+          </div>
+        </div>
+        <div class="anim-5 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-500 group">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="icon-box"><iconify-icon icon="lucide:monitor" width="20" class="text-trust-400"></iconify-icon></div>
+            <h4 class="text-sm font-semibold text-white">Systems</h4>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-lg bg-white/[0.04] text-xs text-neutral-300 border border-white/[0.06]">Windows</span>
+            <span class="px-3 py-1 rounded-lg bg-white/[0.04] text-xs text-neutral-300 border border-white/[0.06]">Linux</span>
+          </div>
+        </div>
+        <div class="anim-6 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-500 group">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="icon-box"><iconify-icon icon="lucide:database" width="20" class="text-trust-400"></iconify-icon></div>
+            <h4 class="text-sm font-semibold text-white">Storage</h4>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-lg bg-white/[0.04] text-xs text-neutral-300 border border-white/[0.06]">NAS</span>
+            <span class="px-3 py-1 rounded-lg bg-white/[0.04] text-xs text-neutral-300 border border-white/[0.06]">SAN</span>
+          </div>
+        </div>
+        <div class="anim-7 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-500 group">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="icon-box"><iconify-icon icon="lucide:bot" width="20" class="text-trust-400"></iconify-icon></div>
+            <h4 class="text-sm font-semibold text-white">Automation</h4>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-lg bg-white/[0.04] text-xs text-neutral-300 border border-white/[0.06]">PowerShell</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 14: Business Impact -->
+  <div class="slide" data-slide="13">
+    <div class="slide-inner">
+      <p class="anim-1 text-[11px] font-semibold tracking-wider uppercase text-trust-400 mb-4">Value Delivered</p>
+      <h2 class="anim-2 font-space text-3xl md:text-4xl font-bold tracking-tight mb-10">Business Impact</h2>
+      <div class="space-y-4">
+        <div class="anim-3 flex items-start gap-5 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-green-500/20 transition-all duration-300 group">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center justify-center">
+            <iconify-icon icon="lucide:shield-check" width="24" class="text-green-400"></iconify-icon>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-sm font-semibold text-white mb-1">Zero Data Loss</h4>
+            <p class="text-xs text-neutral-500">Complete ransomware recovery — 100% data restored with zero information loss</p>
+          </div>
+          <span class="flex-shrink-0 px-2.5 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-[10px] font-bold uppercase tracking-wider">Critical</span>
+        </div>
+        <div class="anim-4 flex items-start gap-5 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300 group">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-trust-500/10 border border-trust-500/20 flex items-center justify-center">
+            <iconify-icon icon="lucide:zap" width="24" class="text-trust-400"></iconify-icon>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-sm font-semibold text-white mb-1">High Availability Infrastructure</h4>
+            <p class="text-xs text-neutral-500">Near real-time DC-DR sync ensuring business continuity</p>
+          </div>
+        </div>
+        <div class="anim-5 flex items-start gap-5 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300 group">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-trust-500/10 border border-trust-500/20 flex items-center justify-center">
+            <iconify-icon icon="lucide:check-square" width="24" class="text-trust-400"></iconify-icon>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-sm font-semibold text-white mb-1">Improved Security Compliance</h4>
+            <p class="text-xs text-neutral-500">VAPT audits, SSL/DMARC, endpoint protection & SOC monitoring</p>
+          </div>
+        </div>
+        <div class="anim-6 flex items-start gap-5 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300 group">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-trust-500/10 border border-trust-500/20 flex items-center justify-center">
+            <iconify-icon icon="lucide:timer-off" width="24" class="text-trust-400"></iconify-icon>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-sm font-semibold text-white mb-1">Reduced Downtime</h4>
+            <p class="text-xs text-neutral-500">15-minute RTO with validated DR drill testing</p>
+          </div>
+        </div>
+        <div class="anim-7 flex items-start gap-5 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300 group">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-trust-500/10 border border-trust-500/20 flex items-center justify-center">
+            <iconify-icon icon="lucide:scaling" width="24" class="text-trust-400"></iconify-icon>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-sm font-semibold text-white mb-1">Scalable & Future-Ready Architecture</h4>
+            <p class="text-xs text-neutral-500">Cloud integration, containerization, and automation-ready infrastructure</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 15: Leadership & Mentorship -->
+  <div class="slide" data-slide="14">
+    <div class="slide-inner">
+      <p class="anim-1 text-[11px] font-semibold tracking-wider uppercase text-trust-400 mb-4">People</p>
+      <h2 class="anim-2 font-space text-3xl md:text-4xl font-bold tracking-tight mb-10">Leadership & Mentorship</h2>
+      <div class="flex flex-col lg:flex-row gap-8">
+        <div class="flex-1 anim-3 space-y-4">
+          <div class="p-5 rounded-2xl card-highlight">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-trust-500/10 border border-trust-500/20 flex items-center justify-center">
+                <iconify-icon icon="lucide:users" width="20" class="text-trust-400"></iconify-icon>
+              </div>
+              <h4 class="text-sm font-semibold text-white">Mentored Junior Engineers</h4>
+            </div>
+            <p class="text-xs text-neutral-500">Guided junior system engineers in infrastructure management, troubleshooting, and best practices</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-trust-500/10 border border-trust-500/20 flex items-center justify-center">
+                <iconify-icon icon="lucide:presentation" width="20" class="text-trust-400"></iconify-icon>
+              </div>
+              <h4 class="text-sm font-semibold text-white">Knowledge Transfer Sessions</h4>
+            </div>
+            <p class="text-xs text-neutral-500">Conducted structured KT sessions for team enablement</p>
+          </div>
+        </div>
+        <div class="flex-1 anim-5">
+          <h3 class="text-sm font-semibold text-white mb-5 flex items-center gap-2">
+            <iconify-icon icon="lucide:graduation-cap" width="16" class="text-trust-400"></iconify-icon>
+            Training Provided
+          </h3>
+          <div class="space-y-3">
+            <div class="flex items-center gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+              <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center flex-shrink-0">
+                <iconify-icon icon="lucide:server" width="16" class="text-blue-400"></iconify-icon>
+              </div>
+              <span class="text-sm text-neutral-300">Server Administration</span>
+              <iconify-icon icon="lucide:check" width="16" class="text-green-400 ml-auto"></iconify-icon>
+            </div>
+            <div class="flex items-center gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+              <div class="w-8 h-8 rounded-lg bg-red-500/10 flex items-center justify-center flex-shrink-0">
+                <iconify-icon icon="lucide:shield" width="16" class="text-red-400"></iconify-icon>
+              </div>
+              <span class="text-sm text-neutral-300">Firewall Configuration</span>
+              <iconify-icon icon="lucide:check" width="16" class="text-green-400 ml-auto"></iconify-icon>
+            </div>
+            <div class="flex items-center gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-trust-500/20 transition-all duration-300">
+              <div class="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center flex-shrink-0">
+                <iconify-icon icon="lucide:wrench" width="16" class="text-amber-400"></iconify-icon>
+              </div>
+              <span class="text-sm text-neutral-300">Troubleshooting Techniques</span>
+              <iconify-icon icon="lucide:check" width="16" class="text-green-400 ml-auto"></iconify-icon>
+            </div>
+          </div>
+          <div class="mt-5 p-4 rounded-xl bg-trust-500/[0.05] border border-trust-500/15">
+            <div class="flex items-center gap-2">
+              <iconify-icon icon="lucide:radio" width="16" class="text-trust-400"></iconify-icon>
+              <span class="text-xs text-neutral-400">Guided team in <span class="text-white font-medium">real-time issue resolution</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 16: Thank You -->
+  <div class="slide" data-slide="15">
+    <div class="slide-inner text-center">
+      <div class="anim-1 mb-8">
+        <div class="w-20 h-20 mx-auto rounded-2xl brand-gradient flex items-center justify-center glow-pulse">
+          <iconify-icon icon="lucide:shield-check" width="40" class="text-black"></iconify-icon>
+        </div>
+      </div>
+      <h2 class="anim-2 font-space text-5xl md:text-6xl font-bold tracking-tight mb-6">Thank You</h2>
+      <div class="anim-3 inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-trust-500/20 bg-trust-500/5 mb-10">
+        <iconify-icon icon="lucide:quote" width="14" class="text-trust-400"></iconify-icon>
+        <span class="text-sm text-trust-300 font-medium">Building Secure, Scalable & Automated Infrastructure</span>
+      </div>
+      <div class="anim-4 flex flex-wrap justify-center gap-6 mt-8">
+        <div class="text-center">
+          <p class="text-4xl font-space font-bold stat-number">5,400+</p>
+          <p class="text-xs text-neutral-500 mt-1">Tickets Closed</p>
+        </div>
+        <div class="w-[1px] h-14 bg-white/[0.06]"></div>
+        <div class="text-center">
+          <p class="text-4xl font-space font-bold text-trust-400">15 min</p>
+          <p class="text-xs text-neutral-500 mt-1">RTO Achieved</p>
+        </div>
+        <div class="w-[1px] h-14 bg-white/[0.06]"></div>
+        <div class="text-center">
+          <p class="text-4xl font-space font-bold text-green-400">0</p>
+          <p class="text-xs text-neutral-500 mt-1">Data Loss</p>
+        </div>
+      </div>
+      <div class="anim-5 mt-12">
+        <p class="text-sm text-neutral-500">Logeshvaran — Senior System Engineer</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Keyboard hint -->
+<div class="fixed bottom-16 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2 opacity-0 transition-opacity duration-500" id="keyHint">
+  <span class="text-[10px] text-neutral-600">← →</span>
+</div>
+
+<script>
+  let currentSlide = 0;
+  const totalSlides = 16;
+  const slides = document.querySelectorAll('.slide');
+  const dotsContainer = document.getElementById('dotsContainer');
+  const progressBar = document.getElementById('progressBar');
+  const slideCounter = document.getElementById('slideCounter');
+  const keyHint = document.getElementById('keyHint');
+
+  // Create dots
+  for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement('div');
+    dot.className = `nav-dot ${i === 0 ? 'active' : ''}`;
+    dot.addEventListener('click', () => goToSlide(i));
+    dotsContainer.appendChild(dot);
+  }
+  const dots = document.querySelectorAll('.nav-dot');
+
+  function goToSlide(index) {
+    if (index < 0 || index >= totalSlides || index === currentSlide) return;
+    slides[currentSlide].classList.remove('active');
+    dots[currentSlide].classList.remove('active');
+    currentSlide = index;
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+    progressBar.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+    slideCounter.textContent = `${String(currentSlide + 1).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
+  }
+
+  function nextSlide() { goToSlide(currentSlide + 1); }
+  function prevSlide() { goToSlide(currentSlide - 1); }
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+      e.preventDefault(); nextSlide();
+    }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault(); prevSlide();
+    }
+    if (e.key === 'Home') { e.preventDefault(); goToSlide(0); }
+    if (e.key === 'End') { e.preventDefault(); goToSlide(totalSlides - 1); }
+  });
+
+  // Touch support
+  let touchStartX = 0;
+  let touchEndX = 0;
+  document.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, false);
+  document.addEventListener('touchend', (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    const diff = touchStartX - touchEndX;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) nextSlide();
+      else prevSlide();
+    }
+  }, false);
+
+  // Show key hint briefly
+  setTimeout(() => { keyHint.style.opacity = '1'; }, 1500);
+  setTimeout(() => { keyHint.style.opacity = '0'; }, 5000);
+
+  // Mouse wheel
+  let wheelTimeout = false;
+  document.addEventListener('wheel', (e) => {
+    if (wheelTimeout) return;
+    wheelTimeout = true;
+    if (e.deltaY > 0) nextSlide();
+    else if (e.deltaY < 0) prevSlide();
+    setTimeout(() => { wheelTimeout = false; }, 800);
+  }, { passive: true });
+</script>
+</body>
+</html>
